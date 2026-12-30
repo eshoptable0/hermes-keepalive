@@ -61,25 +61,25 @@ jobs:
           OUT=$(timeout 90 instabox exec hermes-vps -- bash -c "date; uptime" 2>&1 | tail -2) && echo "exec hermes-vps: $OUT" || echo "exec skipped (ok if suspended: $OUT)"
           timeout 60 instabox ssh hermes-vps -- date > /dev/null 2>&1 && echo "ssh hermes-vps: ok" || echo "ssh hermes-vps failed" 
 
-      - name: Wake machine 2 (sakeena)
+      - name: Wake machine 2 (misa)
         if: steps.window.outputs.sleep != 'true'
         env:
           INSTABOX_API_KEY: ${{ secrets.INSTABOX_API_KEY_2 }}
         run: |
-          STATE=$(instabox list --json 2>/dev/null | jq -r '.[] | select(.name=="sakeena") | .state' | head -1)
-          echo "sakeena state: ${STATE:-unknown}"
+          STATE=$(instabox list --json 2>/dev/null | jq -r '.[] | select(.name=="misa") | .state' | head -1)
+          echo "misa state: ${STATE:-unknown}"
           if [ "$STATE" != "running" ]; then
-            instabox start sakeena --no-wait || instabox start sakeena || true
+            instabox start misa --no-wait || instabox start misa || true
             sleep 30
           fi
 
-      - name: Activity exec sakeena (instabox tunnel activity)
+      - name: Activity exec misa (instabox tunnel activity)
         if: steps.window.outputs.sleep != 'true'
         env:
           INSTABOX_API_KEY: ${{ secrets.INSTABOX_API_KEY_2 }}
         run: |
-          OUT=$(timeout 90 instabox exec sakeena -- bash -c "date; uptime" 2>&1 | tail -2) && echo "exec sakeena: $OUT" || echo "exec skipped (ok if suspended: $OUT)"
-          timeout 60 instabox ssh sakeena -- date > /dev/null 2>&1 && echo "ssh sakeena: ok" || echo "ssh sakeena failed" 
+          OUT=$(timeout 90 instabox exec misa -- bash -c "date; uptime" 2>&1 | tail -2) && echo "exec misa: $OUT" || echo "exec skipped (ok if suspended: $OUT)"
+          timeout 60 instabox ssh misa -- date > /dev/null 2>&1 && echo "ssh misa: ok" || echo "ssh misa failed" 
 
       - name: Daily heartbeat (prevents 60-day workflow disable)
         env:
